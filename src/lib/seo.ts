@@ -61,7 +61,7 @@ export type OfficeLocation = {
   locality: string;
   region: string;
   postalCode: string;
-  phone: string;
+  phones: readonly string[];
   gst?: string;
 };
 
@@ -74,7 +74,7 @@ export const OFFICES: readonly OfficeLocation[] = [
     locality: "Hyderabad",
     region: "Telangana",
     postalCode: "500090",
-    phone: "+91-9849068920",
+    phones: ["+91-7288892114", "+91-7288892110", "+91-9849068920"],
     gst: "36AADCV2323F1ZN",
   },
   {
@@ -84,10 +84,19 @@ export const OFFICES: readonly OfficeLocation[] = [
     locality: "Vijayawada",
     region: "Andhra Pradesh",
     postalCode: "521212",
-    phone: "+91-9441404321",
+    phones: ["+91-7288892115", "+91-9441404321"],
     gst: "37AADCV2323F1ZL",
   },
 ] as const;
+
+/** 10-digit display form of a stored +91 number. */
+export function phoneDisplay(phone: string) {
+  return phone.replace(/^\+91-?/, "");
+}
+
+export function phoneTel(phone: string) {
+  return `tel:${phone.replace(/-/g, "")}`;
+}
 
 /** Cities/states we actively sell into — reused for areaServed + geo keywords. */
 export const AREAS_SERVED = [

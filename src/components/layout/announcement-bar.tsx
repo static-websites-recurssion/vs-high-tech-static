@@ -1,4 +1,5 @@
 import { isoCompactList, isoCountLabel } from "@/lib/iso-certifications";
+import { OFFICES, phoneDisplay, phoneTel } from "@/lib/seo";
 
 export function AnnouncementBar() {
   return (
@@ -21,12 +22,21 @@ export function AnnouncementBar() {
         </span>
         <span className="inline-flex flex-wrap items-baseline justify-center gap-x-1">
           <span>Call:</span>
-          <a
-            href="tel:+919849068920"
-            className="font-semibold text-accent underline-offset-2 hover:underline"
-          >
-            9849068920
-          </a>
+          {OFFICES[0].phones.map((phone, index) => (
+            <span key={phone} className="inline-flex items-baseline gap-x-1">
+              {index > 0 ? (
+                <span className="text-white/50" aria-hidden>
+                  /
+                </span>
+              ) : null}
+              <a
+                href={phoneTel(phone)}
+                className="font-semibold text-accent underline-offset-2 hover:underline"
+              >
+                {phoneDisplay(phone)}
+              </a>
+            </span>
+          ))}
         </span>
       </p>
     </div>

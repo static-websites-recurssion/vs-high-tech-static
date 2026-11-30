@@ -5,7 +5,7 @@ import { Clock, MapPin, Shield } from "lucide-react";
 import { ContactDetailsForm } from "@/components/contact/ContactDetailsForm";
 import { siteImages } from "@/lib/site-images";
 import { keywordsFor } from "@/lib/keywords";
-import { buildMetadata, ORGANIZATION } from "@/lib/seo";
+import { buildMetadata, OFFICES, ORGANIZATION, phoneDisplay, phoneTel } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   breadcrumbSchema,
@@ -97,12 +97,19 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="font-semibold text-primary">Phone</p>
-                <a
-                  href="tel:+919849068920"
-                  className="mt-1 inline-block text-accent hover:underline"
-                >
-                  9849068920
-                </a>
+                <p className="mt-1">
+                  {OFFICES[0].phones.map((phone, index) => (
+                    <span key={phone}>
+                      {index > 0 ? " / " : null}
+                      <a
+                        href={phoneTel(phone)}
+                        className="text-accent hover:underline"
+                      >
+                        {phoneDisplay(phone)}
+                      </a>
+                    </span>
+                  ))}
+                </p>
               </div>
               <div>
                 <p className="font-semibold text-primary">Email</p>
@@ -141,12 +148,19 @@ export default function ContactPage() {
               </div>
               <div>
                 <p className="font-semibold text-primary">Phone</p>
-                <a
-                  href="tel:+919441404321"
-                  className="mt-1 inline-block text-accent hover:underline"
-                >
-                  9441404321
-                </a>
+                <p className="mt-1">
+                  {OFFICES[1].phones.map((phone, index) => (
+                    <span key={phone}>
+                      {index > 0 ? " / " : null}
+                      <a
+                        href={phoneTel(phone)}
+                        className="text-accent hover:underline"
+                      >
+                        {phoneDisplay(phone)}
+                      </a>
+                    </span>
+                  ))}
+                </p>
               </div>
               <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-4 text-xs sm:text-sm">
                 <span>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 import { isoCodes } from "@/lib/iso-certifications";
-import { ORGANIZATION } from "@/lib/seo";
+import { OFFICES, ORGANIZATION, phoneDisplay, phoneTel } from "@/lib/seo";
 
 const quickLinks = [
   { href: "/products/question-papers", label: "Products" },
@@ -129,13 +129,32 @@ export function Footer() {
           </div>
 
           <div className="min-w-0 space-y-4">
-            <a
-              href="tel:+919849068920"
-              className="flex items-center gap-3 text-sm text-white/90 transition-colors hover:text-white"
-            >
-              <Phone className="h-5 w-5 shrink-0 text-accent" aria-hidden />
-              9849068920
-            </a>
+            <div className="space-y-3">
+              {OFFICES.map((office) => (
+                <div key={office.id} className="flex gap-3">
+                  <Phone
+                    className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                    aria-hidden
+                  />
+                  <p className="text-sm text-white/90">
+                    <span className="font-medium text-white">
+                      {office.locality}:{" "}
+                    </span>
+                    {office.phones.map((phone, index) => (
+                      <span key={phone}>
+                        {index > 0 ? " / " : null}
+                        <a
+                          href={phoneTel(phone)}
+                          className="transition-colors hover:text-white"
+                        >
+                          {phoneDisplay(phone)}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              ))}
+            </div>
             <div className="flex min-w-0 gap-3">
               <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
               <div className="min-w-0 space-y-1">

@@ -36,7 +36,7 @@ export function organizationSchema(): Json {
     foundingDate: ORGANIZATION.foundingDate,
     founder: { "@type": "Person", name: ORGANIZATION.founder },
     email: [...ORGANIZATION.emails],
-    telephone: OFFICES[0].phone,
+    telephone: [...OFFICES[0].phones],
     address: OFFICES.map(postalAddress),
     areaServed: AREAS_SERVED.map((name) => ({ "@type": "Place", name })),
     knowsAbout: [
@@ -56,14 +56,16 @@ export function organizationSchema(): Json {
         name: "NABCB-accredited certification body",
       },
     })),
-    contactPoint: OFFICES.map((office) => ({
-      "@type": "ContactPoint",
-      contactType: "sales",
-      telephone: office.phone,
-      email: [...ORGANIZATION.emails],
-      areaServed: "IN",
-      availableLanguage: ["en", "hi", "te"],
-    })),
+    contactPoint: OFFICES.flatMap((office) =>
+      office.phones.map((telephone) => ({
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone,
+        email: [...ORGANIZATION.emails],
+        areaServed: office.locality,
+        availableLanguage: ["en", "hi", "te"],
+      })),
+    ),
   };
 }
 
@@ -87,7 +89,7 @@ export function localBusinessSchemas(): Json[] {
     parentOrganization: { "@id": ORG_ID },
     url: absoluteUrl("/contact"),
     image: absoluteUrl("/images/facilities/hyderabad-works-main-gate.webp"),
-    telephone: office.phone,
+    telephone: [...office.phones],
     email: [...ORGANIZATION.emails],
     address: postalAddress(office),
     ...(office.gst ? { taxID: office.gst } : {}),
