@@ -74,7 +74,7 @@ export const OFFICES: readonly OfficeLocation[] = [
     locality: "Hyderabad",
     region: "Telangana",
     postalCode: "500090",
-    phones: ["+91-7288892114", "+91-7288892110", "+91-9849068920"],
+    phones: ["+91-7288892114", "+91-7288892110"],
     gst: "36AADCV2323F1ZN",
   },
   {

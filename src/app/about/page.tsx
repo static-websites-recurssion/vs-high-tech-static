@@ -461,12 +461,12 @@ export default function AboutPage() {
               <div>
                 <dt className="font-semibold text-primary">Contact</dt>
                 <dd className="mt-0.5 space-y-1 text-muted-foreground">
-                  <a
+                  {/* <a
                     href="tel:+919849068920"
                     className="block text-accent hover:underline"
                   >
                     9849068920
-                  </a>
+                  </a> */}
                   {ORGANIZATION.emails.map((email) => (
                     <a
                       key={email}
